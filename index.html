@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Question Paper Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #e0e0e0; }
+        h1 { color: #333; }
+        form { background: white; padding: 20px; border-radius: 10px; }
+        input, textarea, select, button {
+            display: block;
+            width: 100%;
+            margin-bottom: 15px;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Generate Question Paper</h1>
+    <form action="/generate" method="POST">
+        <label>Syllabus:</label>
+        <textarea name="syllabus" required></textarea>
+
+        <label>Difficulty Level:</label>
+        <select name="difficulty" required>
+            <option value="easy">Easy</option>
+            <option value="moderate">Moderate</option>
+            <option value="hard">Hard</option>
+        </select>
+
+        <label>Description of Paper:</label>
+        <textarea name="description" placeholder="Example: Total marks: 50, 10 questions, mix of MCQ and short answer..." required></textarea>
+
+        <button type="submit">Generate Paper</button>
+    </form>
+</body>
+</html>
