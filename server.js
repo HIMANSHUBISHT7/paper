@@ -14,6 +14,9 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static(__dirname)); // Serve static files like index.html
 
+// Model output and error text go into HTML, so escape them (prevents script injection)
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 // Routes
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'index.html'));
@@ -53,7 +56,7 @@ Make sure to format it cleanly with proper numbering and marks.`;
                 </head>
                 <body>
                     <h1>Generated Question Paper</h1>
-                    <pre>${text}</pre>
+                    <pre>${escapeHtml(text)}</pre>
                     <a href="/">Generate Another</a>
                 </body>
             </html>
@@ -62,7 +65,7 @@ Make sure to format it cleanly with proper numbering and marks.`;
         console.error(error);
         res.send(`
             <h1>Error generating questions</h1>
-            <p>${error.message}</p>
+            <p>${escapeHtml(error.message)}</p>
             <a href="/">Try Again</a>
         `);
     }
