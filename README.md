@@ -11,10 +11,13 @@ npm install
 cp .env.example .env   # then put your own Gemini API key in .env
 node server.js
 ```
-Open http://localhost:3000.
+Open http://localhost:3000 (set `PORT` if that is taken). The server accepts connections from this computer only.
+
+The default model is `gemini-3.8-flash`; set `GEMINI_MODEL` to use another.
+
+Run the tests with `npm test` (they use a stand-in for Gemini, so no key or cost).
 
 ## Known limitations
-- The model name in `server.js` (`gemini-1.5-pro`) may no longer be available.
-- The server publishes the whole project folder as static files.
-- No input length limit or rate limit, so a public deployment could run up API costs.
-- No tests.
+- The tests do not call the real Gemini API.
+- Uses Google's older `@google/generative-ai` library; Google has replaced it with `@google/genai`.
+- At most 5 papers per minute in total, counted in memory.
