@@ -1,6 +1,6 @@
 const express = require('express');
 const bodyParser = require('body-parser');
-const { GoogleGenerativeAI } = require("@google/generative-ai");
+const { GoogleGenAI } = require('@google/genai');
 require('dotenv').config();
 const path = require('path');
 
@@ -8,12 +8,12 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 // Setup Gemini API
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+let ai; // created on first use, so tests and startup need no key
 app.locals.generate = async (prompt) => { // on app.locals so tests can replace it
-    const model = genAI.getGenerativeModel({ model: MODEL });
-    const result = await model.generateContent({ contents: [{ parts: [{ text: prompt }] }] });
-    return result.response.text();
+    ai ??= new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+    const response = await ai.models.generateContent({ model: MODEL, contents: prompt });
+    return response.text;
 };
 
 // Middleware

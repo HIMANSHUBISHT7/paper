@@ -3,7 +3,7 @@
 A small web app that asks Google's Gemini API to write an exam question paper from a syllabus,
 a difficulty level and a description of the paper.
 
-**Tech:** Node.js, Express 5, `@google/generative-ai`, HTML.
+**Tech:** Node.js, Express 5, `@google/genai`, HTML.
 
 ## Run
 ```bash
@@ -19,5 +19,5 @@ Run the tests with `npm test` (they use a stand-in for Gemini, so no key or cost
 
 ## Known limitations
 - The tests do not call the real Gemini API.
-- Uses Google's older `@google/generative-ai` library; Google has replaced it with `@google/genai`.
+- Uses Google's current `@google/genai` library.
 - At most 5 papers per minute in total, counted in memory.
